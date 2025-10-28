@@ -1,0 +1,213 @@
+.image-container-services {
+  @include flex-center;
+
+  margin: 75px 0 0 0;
+
+  position: relative;
+  height: 500px;
+
+  background:
+    linear-gradient(
+    to bottom,
+    rgba(238, 193, 172, 0.3),
+    rgba(35, 19, 11, 0.9)),
+    url('../img/antique-two.jpg');
+  background-color: $accent-two;
+  background-size: cover;
+  background-position: center;
+}
+
+.title {
+  @include flex-center;
+  flex-direction: column;
+  text-align: center;
+
+  .main-heading {
+    z-index: 1;
+
+    font-family: 'Lettertype', 'Merriweather', 'Times New Roman', Times, serif;
+    font-weight: 400;
+    font-size: 80px;
+    color: $text-primary;
+
+    letter-spacing: 2px;
+    -webkit-text-stroke: 0.5px rgba(200, 148, 124, 0.3);
+  }
+
+  @media (max-width: 35em) {
+    .title {
+      width: 100%;
+      text-align: center;
+    }
+
+    .main-heading {
+      font-size: 55px;
+    }
+  }
+}
+
+.service-information {
+  @include flex-grid;
+
+  gap: 6em;
+  padding: 100px 35px 4em 35px;
+
+
+  .service-one, .service-two, .service-three, .service-four {
+    display: grid;
+    gap: 1em;
+
+    max-width: 1000px;
+  }
+
+  .service-one {
+    grid-template-columns: 50% 1fr;
+    grid-template-areas: 
+    "box-1 text-1";
+  }
+
+  .service-two {
+    grid-template-columns: 1fr 50%;
+    grid-template-areas: 
+    "text-2 box-2";
+  }
+
+  .service-three {
+    grid-template-columns: 50% 1fr;
+    grid-template-areas: 
+    "box-1 text-1";
+  }
+
+  .service-four {
+    grid-template-columns: 1fr 50%;
+    grid-template-areas: 
+    "text-2 box-2";
+  }
+
+  .service-par1, .service-par2, .service-par3, .service-par4 {
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    align-self: flex-end;
+  }
+
+  .service-paragraph1, .service-paragraph2, .service-paragraph3, .service-paragraph4 {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .service-paragraph2, .service-paragraph4 {
+    text-align: right;
+  }
+
+  .service-image, .service-image2, .service-image3, .service-image4 {
+  background-color: $accent-two;
+  padding: 2em;
+  border-radius: 20px;
+  height: auto;
+
+  min-height: 200px;
+
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+  }
+
+  .service-image {
+    background-image: url('../img/antique-four.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .service-image2 {
+    background-image: url('../img/antique-two.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .service-image3 {
+    background-image: url('../img/antique-one.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .service-image4 {
+    background-image: url('../img/antique-five.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+
+  @media(max-width: 44em) {
+    .service-one {
+      grid-template-columns: minmax(100px, 1fr);
+      grid-template-rows: auto auto;
+
+      grid-template-areas: 
+      "box-1"
+      "text-1";
+    }
+
+    .service-two {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto;
+
+      grid-template-areas: 
+      "box-2"
+      "text-2";
+    }
+
+    .service-three {
+      grid-template-columns: minmax(100px, 1fr);
+      grid-template-rows: auto auto;
+
+      grid-template-areas: 
+      "box-1"
+      "text-1";
+    }
+
+    .service-four {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto;
+
+      grid-template-areas: 
+      "box-2"
+      "text-2";
+    }
+
+    .service-image, .service-image2, .service-image3, .service-image4 {
+      min-height: 230px;
+    }
+  }
+
+  @media(max-width: 44em) {
+    .service-paragraph2, .service-paragraph1, .service-paragraph3, .service-paragraph4 {
+      text-align: center;
+    }
+  }
+}
+
+.contact {
+  width: 100%;
+  @include flex-center;
+
+  .contact-button {
+    margin-top: 25px;
+    padding: 8px 25px;
+
+    border: 1.5px solid $accent-one;  
+    border-radius: 30px;
+    border: none;
+    background-color: $accent-one;
+
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+
+    &:hover {
+      color: $text-primary;
+      background-image: 
+        linear-gradient(
+          to right,
+          $accent-two, 
+          $footer);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+      padding: 8px 35px;
+      transition: 0.25s ease-in-out;
+    }
+  }
+}

@@ -1,0 +1,64 @@
+/* --Variables--*/
+
+$accent-one: #DBD5D5;
+$accent-two: #efe7de;
+$footer: #bc9870;
+$shadow: #797373;
+$text-primary: #0c0705;
+$text-secondary: #000000;
+$background: #ffffff;
+
+/* --------- */
+
+/*--Mixins--*/
+
+@mixin flex-center {
+  display: flex;
+	justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+}
+
+@mixin flex-end {
+  display: flex;
+  justify-content: end;
+}
+
+@mixin flex-grid {
+	display: flex;
+	justify-items: center;
+	align-items: center;
+	flex-direction: column;
+}
+
+/* --------- */
+
+/* --Fonts-- */
+
+@font-face {
+	font-family: 'KudryWeirdHeadline';
+	src: 
+		url('/dist/fonts/kudry_weird-headline.woff2') format('woff2'),
+		url('/dist/fonts/kudry_weird-headline.woff') format('woff');
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: 'Lettertype';
+	src: 
+		url('/dist/fonts/Lettertype-Regular.woff2') format('woff2'),
+		url('/dist/fonts/Lettertype-Regular.woff') format('woff');
+	font-weight: normal;
+	font-style: normal;
+}
+/* --------- */
+
+* {
+  margin: 0;
+  padding: 0;
+}

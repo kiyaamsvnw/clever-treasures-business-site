@@ -1,0 +1,105 @@
+.image-container-process {
+  @include flex-center;
+
+  margin: 75px 0 0 0;
+
+  position: relative;
+  height: 500px;
+
+  background:
+    linear-gradient(
+    to bottom,
+    rgba(238, 193, 172, 0.3),
+    rgba(35, 19, 11, 0.9)),
+    url('../img/antique-three.jpg');
+  background-color: $accent-two;
+  background-size: cover;
+  background-position: center;
+}
+
+.title {
+  @include flex-center;
+  flex-direction: column;
+  text-align: center;
+
+  .main-heading {
+    z-index: 1;
+
+    font-family: 'Lettertype', 'Merriweather', 'Times New Roman', Times, serif;
+    font-weight: 400;
+    font-size: 80px;
+    color: $text-primary;
+
+    letter-spacing: 2px;
+    -webkit-text-stroke: 0.5px rgba(200, 148, 124, 0.3);
+  }
+
+  .slogan {
+    font-family: 'Merriweather', 'Times New Roman', Times, serif;
+    color: $text-primary;
+    -webkit-text-stroke: 0.5px rgba(200, 148, 124, 0.3);
+  }
+
+  .contact {
+    margin-top: 25px;
+    padding: 8px 25px;
+
+    border: 1.5px solid $accent-one;  
+    border-radius: 30px;
+    border: none;
+    background-color: $accent-one;
+
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  }
+
+  .contact:hover {
+    border: 1.5px solid $text-primary;
+    color: $accent-one;
+    background-image: 
+      linear-gradient(
+        to right,
+        $accent-two, 
+        $text-primary);
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+    padding: 8px 35px;
+    transition: 0.25s ease-in-out;
+  }
+
+  @media (max-width: 35em) {
+    .title {
+      width: 100%;
+      text-align: center;
+    }
+
+    .main-heading {
+      font-size: 55px;
+    }
+  }
+}
+
+.process-section {
+  min-height: 400px;
+  @include flex-center;
+  flex-direction: column;
+  gap: 2rem;
+
+  margin: 40px 25px;
+
+  .process-image {
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  p {
+    text-align: center;
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  }
+
+  @media (max-width: 44em) {
+    .process-section {
+      margin: 20px 15px;
+    }
+  }
+}

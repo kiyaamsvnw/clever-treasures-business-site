@@ -1,0 +1,128 @@
+header {
+  display: flex;
+  align-items: center;
+  gap: 35%;
+
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  font-size: 15px;
+
+  background-color: #ffffff;
+  box-shadow: 0 1px 1px rgba(84, 82, 82, 0.5);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 75px;
+  z-index: 100;
+
+  .header-left {
+    height: 75px;
+    padding: 0 0 0 5px;
+
+    flex: 2;
+
+    .ct-logo {
+      height: 75px;
+    }
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    flex: 1;
+
+    height: 75px;
+
+    .links-container {
+      height: 100%;
+      width: 100%;
+      
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    a {
+      height: 100%;
+      padding: 0 20px;
+
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: $text-primary;
+    }
+
+    a:hover {
+      background-color: $shadow;
+      color: $background;
+      transition: 0.5s ease;
+    }
+
+    svg {
+      fill: $text-secondary;
+    }
+
+    #sidebar-active {
+      display: none;
+    }
+
+    .open-sidebar-button, .close-sidebar-button {
+      display: none;
+    }
+
+    @media (max-width: 450px) {
+      nav {
+        justify-content: flex-end;
+      }
+      .links-container {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+
+        position: fixed;
+        top: 0;
+        right: -100%;
+        z-index: 10;
+        width: 200px;
+
+        background-image: linear-gradient(
+        to bottom,
+        $accent-two,
+        $background);
+        box-shadow: -5px 0 5px rgba(0, 0, 0, 0.25);
+        transition: 0.75s eas-out;
+      }
+
+      a {
+        box-sizing: border-box;
+        height: auto;
+        width: 100%;
+        padding: 20px;
+
+        justify-content: flex-start;
+      }
+
+      .open-sidebar-button, .close-sidebar-button {
+        padding: 20px;
+        display: block;
+      }
+
+      #sidebar-active:checked ~ .links-container {
+        right: 0;
+      }
+
+      #sidebar-active:checked ~ #overlay {
+        height: 100%;
+        width: 100%;
+        
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9;
+      }
+    }
+  }
+  
+}

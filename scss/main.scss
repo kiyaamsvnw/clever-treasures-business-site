@@ -1,0 +1,19 @@
+@import 'config';
+@import 'home';
+@import 'header';
+@import 'home-section-two';
+@import 'hunter-container';
+@import 'footer';
+@import 'about';
+@import 'process';
+@import 'services';
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+}
+

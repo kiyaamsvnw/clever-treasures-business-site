@@ -1,0 +1,696 @@
+/* --Variables--*/
+/* --------- */
+/*--Mixins--*/
+/* --------- */
+/* --Fonts-- */
+@font-face {
+  font-family: "KudryWeirdHeadline";
+  src: url("/dist/fonts/kudry_weird-headline.woff2") format("woff2"), url("/dist/fonts/kudry_weird-headline.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Lettertype";
+  src: url("/dist/fonts/Lettertype-Regular.woff2") format("woff2"), url("/dist/fonts/Lettertype-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+/* --------- */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+.image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 75px 0 0 0;
+  position: relative;
+  height: 700px;
+  background: linear-gradient(to bottom, rgba(238, 193, 172, 0.3), rgba(35, 19, 11, 0.9)), url("../img/antique-five.jpg");
+  background-color: #efe7de;
+  background-size: cover;
+  background-position: center;
+}
+
+.title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+.title .main-heading {
+  z-index: 1;
+  font-family: "Lettertype", "Merriweather", "Times New Roman", Times, serif;
+  font-weight: 400;
+  font-size: 80px;
+  color: #0c0705;
+  letter-spacing: 2px;
+  -webkit-text-stroke: 0.5px rgba(200, 148, 124, 0.3);
+}
+.title .slogan {
+  font-family: "Merriweather", "Times New Roman", Times, serif;
+  color: #0c0705;
+  -webkit-text-stroke: 0.5px rgba(200, 148, 124, 0.3);
+}
+.title a {
+  text-decoration: none;
+}
+.title a .contact {
+  margin-top: 25px;
+  padding: 8px 25px;
+  border: 1.5px solid #DBD5D5;
+  border-radius: 30px;
+  border: none;
+  background-color: #DBD5D5;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+}
+.title a .contact:hover {
+  border: 1.5px solid #0c0705;
+  color: #0c0705;
+  background-image: linear-gradient(to right, #efe7de, #bc9870);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+  padding: 8px 35px;
+  transition: 0.25s ease-in-out;
+}
+@media (max-width: 35em) {
+  .title .title {
+    width: 100%;
+    text-align: center;
+  }
+  .title .main-heading {
+    font-size: 55px;
+  }
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 35%;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 1px rgba(84, 82, 82, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 75px;
+  z-index: 100;
+}
+header .header-left {
+  height: 75px;
+  padding: 0 0 0 5px;
+  flex: 2;
+}
+header .header-left .ct-logo {
+  height: 75px;
+}
+header nav {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  height: 75px;
+}
+header nav .links-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header nav a {
+  height: 100%;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #0c0705;
+}
+header nav a:hover {
+  background-color: #797373;
+  color: #ffffff;
+  transition: 0.5s ease;
+}
+header nav svg {
+  fill: #000000;
+}
+header nav #sidebar-active {
+  display: none;
+}
+header nav .open-sidebar-button, header nav .close-sidebar-button {
+  display: none;
+}
+@media (max-width: 450px) {
+  header nav nav {
+    justify-content: flex-end;
+  }
+  header nav .links-container {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    z-index: 10;
+    width: 200px;
+    background-image: linear-gradient(to bottom, #efe7de, #ffffff);
+    box-shadow: -5px 0 5px rgba(0, 0, 0, 0.25);
+    transition: 0.75s eas-out;
+  }
+  header nav a {
+    box-sizing: border-box;
+    height: auto;
+    width: 100%;
+    padding: 20px;
+    justify-content: flex-start;
+  }
+  header nav .open-sidebar-button, header nav .close-sidebar-button {
+    padding: 20px;
+    display: block;
+  }
+  header nav #sidebar-active:checked ~ .links-container {
+    right: 0;
+  }
+  header nav #sidebar-active:checked ~ #overlay {
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9;
+  }
+}
+
+.information {
+  display: flex;
+  justify-items: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 3em;
+  padding: 50px 35px;
+}
+.information .group-one, .information .group-two {
+  display: grid;
+  gap: 1em;
+  max-width: 1000px;
+}
+.information .group-one {
+  grid-template-columns: 50% 1fr;
+  grid-template-areas: "box-1 text-1";
+}
+.information .group-two {
+  grid-template-columns: 1fr 50%;
+  grid-template-areas: "text-2 box-2";
+}
+.information .info-head1, .information .info-head2 {
+  font-size: 40px;
+  font-family: "Lettertype", "Times New Roman", Times, serif;
+  letter-spacing: 2px;
+}
+.information .info-par1, .information .info-par2 {
+  padding: 18px 0 0 0;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+  font-size: 13px;
+}
+.information .heading-paragraph1, .information .heading-paragraph2 {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.information .heading-paragraph2 {
+  text-align: right;
+}
+.information .example-image, .information .example-image2 {
+  background-color: #efe7de;
+  padding: 2em;
+  border-radius: 20px;
+  height: auto;
+  min-height: 200px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+}
+.information .example-image {
+  background-image: url("../img/antique-three.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.information .example-image2 {
+  background-image: url("../img/handshake-img.jpg");
+  background-size: cover;
+  background-position: center;
+}
+@media (max-width: 44em) {
+  .information .group-one {
+    grid-template-columns: minmax(100px, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: "box-1" "text-1";
+  }
+  .information .group-two {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas: "box-2" "text-2";
+  }
+  .information .example-image, .information .example-image2 {
+    min-height: 230px;
+  }
+}
+@media (max-width: 44em) {
+  .information .heading-paragraph2, .information .heading-paragraph1 {
+    text-align: center;
+  }
+  .information .info-head1 br, .information .info-head2 br {
+    display: none;
+  }
+  .information .info-head1, .information .info-head2 {
+    font-size: 35px;
+  }
+}
+
+footer {
+  display: grid;
+  grid-template-columns: 1fr 40%;
+  grid-template-areas: "link-1 logo-1";
+  background-color: #efe7de;
+  height: auto;
+  width: 100%;
+  margin-top: 100px;
+}
+footer .footer-left {
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+}
+footer .footer-left .footer-links {
+  display: flex;
+  flex-direction: column;
+  height: 50%;
+  text-align: left;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+  margin: 0 20px 0 20px;
+}
+footer .footer-left .footer-links a {
+  padding: 5px;
+  text-decoration: none;
+  color: #000000;
+}
+footer .footer-left .social-links {
+  display: flex;
+  justify-content: space-between;
+  width: 7rem;
+  margin: 0 0 0 20px;
+}
+footer .footer-left .social-links a {
+  text-decoration: none;
+}
+footer .footer-right {
+  height: 100%;
+  padding: 0 12px 0 0;
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+}
+footer .footer-right .footer-logo {
+  align-self: flex-end;
+  max-height: 250px;
+  width: auto;
+}
+@media (max-width: 44em) {
+  footer {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas: "link-1" "logo-1";
+  }
+  footer .footer-left {
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  footer .footer-left .footer-links {
+    text-align: center;
+    margin-bottom: 20px;
+    height: auto a;
+    height-padding: 5px;
+  }
+  footer .social-links {
+    margin: 12px 0 !important;
+    width: 7rem;
+  }
+  footer .footer-right {
+    height: auto;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+  }
+  footer .footer-logo {
+    max-height: 100px;
+    align-self: center;
+  }
+}
+
+.image-container-about {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 75px 0 0 0;
+  position: relative;
+  height: 500px;
+  background: linear-gradient(to bottom, rgba(238, 193, 172, 0.3), rgba(35, 19, 11, 0.9)), url("../img/antique-four.jpg");
+  background-color: #efe7de;
+  background-size: cover;
+  background-position: center;
+}
+
+.title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+.title .main-heading {
+  z-index: 1;
+  font-family: "Lettertype", "Merriweather", "Times New Roman", Times, serif;
+  font-weight: 400;
+  font-size: 80px;
+  color: #0c0705;
+  letter-spacing: 2px;
+  -webkit-text-stroke: 0.5px rgba(200, 148, 124, 0.3);
+}
+.title .contact {
+  margin-top: 25px;
+  padding: 8px 25px;
+  border: 1.5px solid #DBD5D5;
+  border-radius: 30px;
+  border: none;
+  background-color: #DBD5D5;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+}
+.title .contact:hover {
+  border: 1.5px solid #0c0705;
+  color: #DBD5D5;
+  background-image: linear-gradient(to right, #efe7de, #0c0705);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+  padding: 8px 35px;
+  transition: 0.25s ease-in-out;
+}
+@media (max-width: 35em) {
+  .title .title {
+    width: 100%;
+    text-align: center;
+  }
+  .title .main-heading {
+    font-size: 55px;
+  }
+}
+
+.about-us-section {
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 2rem;
+  margin: 100px 25px 0 25px;
+}
+.about-us-section p {
+  text-align: center;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+}
+.about-us-section a {
+  text-decoration: none;
+}
+.about-us-section .contact {
+  margin-top: 25px;
+  padding: 8px 25px;
+  border: 1.5px solid #DBD5D5;
+  border-radius: 30px;
+  border: none;
+  background-color: #DBD5D5;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+}
+.about-us-section .contact:hover {
+  color: #0c0705;
+  background-image: linear-gradient(to right, #efe7de, #bc9870);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+  padding: 8px 35px;
+  transition: 0.25s ease-in-out;
+}
+
+.image-container-process {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 75px 0 0 0;
+  position: relative;
+  height: 500px;
+  background: linear-gradient(to bottom, rgba(238, 193, 172, 0.3), rgba(35, 19, 11, 0.9)), url("../img/antique-three.jpg");
+  background-color: #efe7de;
+  background-size: cover;
+  background-position: center;
+}
+
+.title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+.title .main-heading {
+  z-index: 1;
+  font-family: "Lettertype", "Merriweather", "Times New Roman", Times, serif;
+  font-weight: 400;
+  font-size: 80px;
+  color: #0c0705;
+  letter-spacing: 2px;
+  -webkit-text-stroke: 0.5px rgba(200, 148, 124, 0.3);
+}
+.title .slogan {
+  font-family: "Merriweather", "Times New Roman", Times, serif;
+  color: #0c0705;
+  -webkit-text-stroke: 0.5px rgba(200, 148, 124, 0.3);
+}
+.title .contact {
+  margin-top: 25px;
+  padding: 8px 25px;
+  border: 1.5px solid #DBD5D5;
+  border-radius: 30px;
+  border: none;
+  background-color: #DBD5D5;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+}
+.title .contact:hover {
+  border: 1.5px solid #0c0705;
+  color: #DBD5D5;
+  background-image: linear-gradient(to right, #efe7de, #0c0705);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+  padding: 8px 35px;
+  transition: 0.25s ease-in-out;
+}
+@media (max-width: 35em) {
+  .title .title {
+    width: 100%;
+    text-align: center;
+  }
+  .title .main-heading {
+    font-size: 55px;
+  }
+}
+
+.process-section {
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 2rem;
+  margin: 40px 25px;
+}
+.process-section .process-image {
+  max-width: 600px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.process-section p {
+  text-align: center;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+}
+@media (max-width: 44em) {
+  .process-section .process-section {
+    margin: 20px 15px;
+  }
+}
+
+.image-container-services {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 75px 0 0 0;
+  position: relative;
+  height: 500px;
+  background: linear-gradient(to bottom, rgba(238, 193, 172, 0.3), rgba(35, 19, 11, 0.9)), url("../img/antique-two.jpg");
+  background-color: #efe7de;
+  background-size: cover;
+  background-position: center;
+}
+
+.title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+.title .main-heading {
+  z-index: 1;
+  font-family: "Lettertype", "Merriweather", "Times New Roman", Times, serif;
+  font-weight: 400;
+  font-size: 80px;
+  color: #0c0705;
+  letter-spacing: 2px;
+  -webkit-text-stroke: 0.5px rgba(200, 148, 124, 0.3);
+}
+@media (max-width: 35em) {
+  .title .title {
+    width: 100%;
+    text-align: center;
+  }
+  .title .main-heading {
+    font-size: 55px;
+  }
+}
+
+.service-information {
+  display: flex;
+  justify-items: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 6em;
+  padding: 100px 35px 4em 35px;
+}
+.service-information .service-one, .service-information .service-two, .service-information .service-three, .service-information .service-four {
+  display: grid;
+  gap: 1em;
+  max-width: 1000px;
+}
+.service-information .service-one {
+  grid-template-columns: 50% 1fr;
+  grid-template-areas: "box-1 text-1";
+}
+.service-information .service-two {
+  grid-template-columns: 1fr 50%;
+  grid-template-areas: "text-2 box-2";
+}
+.service-information .service-three {
+  grid-template-columns: 50% 1fr;
+  grid-template-areas: "box-1 text-1";
+}
+.service-information .service-four {
+  grid-template-columns: 1fr 50%;
+  grid-template-areas: "text-2 box-2";
+}
+.service-information .service-par1, .service-information .service-par2, .service-information .service-par3, .service-information .service-par4 {
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  align-self: flex-end;
+}
+.service-information .service-paragraph1, .service-information .service-paragraph2, .service-information .service-paragraph3, .service-information .service-paragraph4 {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.service-information .service-paragraph2, .service-information .service-paragraph4 {
+  text-align: right;
+}
+.service-information .service-image, .service-information .service-image2, .service-information .service-image3, .service-information .service-image4 {
+  background-color: #efe7de;
+  padding: 2em;
+  border-radius: 20px;
+  height: auto;
+  min-height: 200px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+}
+.service-information .service-image {
+  background-image: url("../img/antique-four.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.service-information .service-image2 {
+  background-image: url("../img/antique-two.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.service-information .service-image3 {
+  background-image: url("../img/antique-one.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.service-information .service-image4 {
+  background-image: url("../img/antique-five.jpg");
+  background-size: cover;
+  background-position: center;
+}
+@media (max-width: 44em) {
+  .service-information .service-one {
+    grid-template-columns: minmax(100px, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: "box-1" "text-1";
+  }
+  .service-information .service-two {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas: "box-2" "text-2";
+  }
+  .service-information .service-three {
+    grid-template-columns: minmax(100px, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: "box-1" "text-1";
+  }
+  .service-information .service-four {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas: "box-2" "text-2";
+  }
+  .service-information .service-image, .service-information .service-image2, .service-information .service-image3, .service-information .service-image4 {
+    min-height: 230px;
+  }
+}
+@media (max-width: 44em) {
+  .service-information .service-paragraph2, .service-information .service-paragraph1, .service-information .service-paragraph3, .service-information .service-paragraph4 {
+    text-align: center;
+  }
+}
+
+.contact {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.contact .contact-button {
+  margin-top: 25px;
+  padding: 8px 25px;
+  border: 1.5px solid #DBD5D5;
+  border-radius: 30px;
+  border: none;
+  background-color: #DBD5D5;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+}
+.contact .contact-button:hover {
+  color: #0c0705;
+  background-image: linear-gradient(to right, #efe7de, #bc9870);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+  padding: 8px 35px;
+  transition: 0.25s ease-in-out;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+}/*# sourceMappingURL=main.css.map */
